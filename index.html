@@ -1,1217 +1,691 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>원소기호 50개 마스터하기 | 중등 과학 게임</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Jua (친근한 제목용) & Noto Sans KR (깔끔한 본문용) -->
-    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <!-- Tailwind Config for Custom Colors & Fonts -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['"Jua"', 'sans-serif'],
-                        sans: ['"Noto Sans KR"', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                        },
-                        mint: {
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                        },
-                        lemon: {
-                            400: '#facc15',
-                            500: '#eab308',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Noto Sans KR', sans-serif;
-            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 50%, #fefce8 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>원소기호 50개 마스터하기 (2022 개정 교육과정)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0d9488;
+      --gold: #d97706;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --danger: #ef4444;
+      --success: #16a34a;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
 
-        .font-display {
-            font-family: 'Jua', sans-serif;
-        }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
-        /* 3D 카드 뒤집기 애니메이션 */
-        .perspective {
-            perspective: 1000px;
-        }
-        .card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-            transform-style: preserve-3d;
-            cursor: pointer;
-        }
-        .card-container.flipped .card-inner,
-        .card-container.matched .card-inner {
-            transform: rotateY(180deg);
-        }
-        .card-front, .card-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1);
-        }
-        .card-front {
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #2dd4bf;
-            border: 3px solid #2dd4bf;
-        }
-        .card-back {
-            background: #ffffff;
-            color: #0f172a;
-            transform: rotateY(180deg);
-            border: 3px solid #e2e8f0;
-        }
-        .card-container.matched .card-back {
-            border-color: #14b8a6;
-            background: #f0fdfa;
-            animation: pulseGlow 0.6s ease-in-out;
-        }
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
 
-        /* 정답 반짝임 & 오답 흔들림 */
-        @keyframes pulseGlow {
-            0% { transform: rotateY(180deg) scale(1); box-shadow: 0 0 0 rgba(20, 184, 166, 0); }
-            50% { transform: rotateY(180deg) scale(1.06); box-shadow: 0 0 20px rgba(20, 184, 166, 0.6); }
-            100% { transform: rotateY(180deg) scale(1); box-shadow: 0 0 0 rgba(20, 184, 166, 0); }
-        }
-        @keyframes correctPop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(20, 184, 166, 0.7); }
-            100% { transform: scale(1); }
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .animate-correct {
-            animation: correctPop 0.5s ease-out;
-        }
-        .animate-shake {
-            animation: shake 0.45s ease-in-out;
-        }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
 
-        /* 상장 디자인 */
-        .certificate-border {
-            border: 12px double #0f172a;
-            background: radial-gradient(circle at center, #ffffff 60%, #fef9c3 100%);
-            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.2), inset 0 0 0 4px #eab308;
-        }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: #0f172a;
+    }
 
-        /* 인쇄 시 상장만 깔끔하게 출력 */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #certificate-area, #certificate-area * {
-                visibility: visible;
-            }
-            #certificate-area {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                margin: 0;
-                padding: 20px;
-                box-shadow: none;
-            }
-            .no-print {
-                display: none !important;
-            }
-        }
-    </style>
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.12s, background 0.2s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { background: #0f766e; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 2px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    /* Info Box */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .info-box h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+    .info-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    /* Stage Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Preview Cards */
+    .elem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+    }
+    .elem-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .elem-card .num {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .elem-card .sym {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 2px 0;
+    }
+    .elem-card .name {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .elem-card .hint {
+      font-size: 0.76rem;
+      color: #475569;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    /* Setup Screen */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .select-card {
+      flex: 1;
+      min-width: 180px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      background: #fff;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .select-card.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .select-card h4 { margin: 0 0 4px; font-size: 1.05rem; }
+    .select-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Game Header */
+    .game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .player-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .player-badge.active-turn {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Quiz Style */
+    .quiz-prompt {
+      text-align: center;
+      padding: 28px 16px;
+      background: #f0f9ff;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      border: 2px dashed #93c5fd;
+    }
+    .quiz-prompt .q-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .quiz-prompt .q-main {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .opt-btn {
+      padding: 18px 12px;
+      font-size: 1.25rem;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      color: var(--text);
+    }
+    .opt-btn:hover { background: #eff6ff; border-color: var(--primary); }
+    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+    .feedback {
+      margin-top: 14px;
+      text-align: center;
+      font-weight: 700;
+      min-height: 28px;
+      font-size: 1rem;
+    }
+
+    /* Memory Card Style */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .memory-grid { grid-template-columns: repeat(4, 1fr); }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+    .mem-card {
+      aspect-ratio: 3 / 4;
+      perspective: 700px;
+      cursor: pointer;
+    }
+    .mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.35s;
+      transform-style: preserve-3d;
+    }
+    .mem-card.flipped .mem-inner,
+    .mem-card.matched .mem-inner {
+      transform: rotateY(180deg);
+    }
+    .mem-front, .mem-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      padding: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+    .mem-front {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-size: 1.4rem;
+    }
+    .mem-back {
+      background: #fff;
+      border: 2px solid #93c5fd;
+      color: #0f172a;
+      transform: rotateY(180deg);
+      font-size: 1.15rem;
+      word-break: keep-all;
+    }
+    .mem-card.matched .mem-back {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #166534;
+    }
+
+    /* Certificate */
+    .cert-wrap {
+      border: 10px double #0d9488;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .cert-wrap.grand {
+      border: 12px double #d97706;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%);
+    }
+    .cert-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin: 8px 0;
+      color: #0f766e;
+      letter-spacing: 2px;
+    }
+    .cert-wrap.grand .cert-title {
+      color: #b45309;
+    }
+    .cert-name {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 14px 0;
+      border-bottom: 3px solid #cbd5e1;
+      display: inline-block;
+      padding: 0 24px 4px;
+    }
+    .cert-body {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #334155;
+      max-width: 600px;
+      margin: 12px auto 20px;
+    }
+    .cert-meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    /* Modal for 108 Periodic Table */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 1180px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+    .pt-scroll {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(46px, 1fr));
+      gap: 4px;
+      min-width: 880px;
+      margin-top: 12px;
+    }
+    .pt-cell {
+      border-radius: 6px;
+      padding: 4px 2px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .pt-cell:hover { transform: scale(1.12); z-index: 5; }
+    .pt-cell .p-num { font-size: 0.62rem; opacity: 0.8; }
+    .pt-cell .p-sym { font-size: 0.95rem; font-weight: 800; }
+    .pt-cell .p-name { font-size: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .cat-nonmetal { background: #fef08a; }
+    .cat-noble { background: #e9d5ff; }
+    .cat-alkali { background: #fecaca; }
+    .cat-alkaline { background: #fed7aa; }
+    .cat-metalloid { background: #bbf7d0; }
+    .cat-halogen { background: #a5f3fc; }
+    .cat-transition { background: #bfdbfe; }
+    .cat-post { background: #e2e8f0; }
+    .cat-lanth { background: #fbcfe8; }
+    .cat-act { background: #ddd6fe; }
+
+    .mendeleev-box {
+      margin-top: 18px;
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      header, .no-print { display: none !important; }
+      .panel { box-shadow: none !important; padding: 0 !important; }
+      .cert-wrap { border-width: 8px; }
+    }
+  </style>
 </head>
-<body class="text-slate-800 antialiased">
-
-    <!-- 컨페티(폭죽) 캔버스 -->
-    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
-
-    <!-- 상단 네비게이션 헤더 -->
-    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 no-print">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-            <button onclick="showScreen('intro')" class="flex items-center gap-2 hover:opacity-90 transition">
-                <div class="w-10 h-10 rounded-xl bg-mint-500 flex items-center justify-center shadow-inner">
-                    <svg class="w-6 h-6 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3v2.25M14.25 3v2.25M6.75 5.25h10.5M9 5.25v4.5L5.25 18a2.25 2.25 0 002.07 3h9.36a2.25 2.25 0 002.07-3L15 9.75v-4.5"/>
-                    </svg>
-                </div>
-                <div class="text-left">
-                    <h1 class="font-display text-xl sm:text-2xl tracking-wide leading-none text-white">원소기호 50 마스터</h1>
-                    <p class="text-[11px] text-mint-400 font-medium mt-0.5">2022 개정 중등 과학 교과 연계</p>
-                </div>
-            </button>
-            <button onclick="showScreen('intro')" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-mint-400 border border-mint-500/40 px-3 py-1.5 rounded-lg font-medium transition">
-                처음으로
-            </button>
-        </div>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧪 원소기호 50개 마스터하기</h1>
+      <p>2022 개정 교육과정 중학교 과학 · 단계별 퀴즈 & 카드 뒤집기 게임</p>
     </header>
 
-    <!-- 메인 컨테이너 -->
-    <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
-
-        <!-- =================================================================
-             1. 첫 화면: 학습 & 주기율표 안내
-        ================================================================== -->
-        <section id="screen-intro" class="space-y-6">
-            <!-- 히어로 배너 -->
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-4 border-mint-500 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="space-y-3 text-center md:text-left">
-                    <span class="inline-block bg-lemon-400 text-navy-900 font-bold text-xs px-3 py-1 rounded-full">🧪 중학교 과학 필수 코스</span>
-                    <h2 class="font-display text-3xl sm:text-4xl text-navy-900 leading-tight">
-                        게임으로 신나게 외우는<br>
-                        <span class="text-mint-600">핵심 원소기호 50개!</span>
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base max-w-xl">
-                        1번 수소(H)부터 20번 칼슘(Ca), 그리고 분자와 이온식에 꼭 필요한 30개의 원소까지!
-                        미리 카드로 익히고 <strong>1~5단계 게임</strong>을 클리어해 <strong>마스터 상장</strong>을 받아보세요.
-                    </p>
-                </div>
-                <button onclick="showScreen('setup')" class="shrink-0 bg-gradient-to-r from-mint-500 to-teal-500 hover:from-mint-600 hover:to-teal-600 text-white font-display text-2xl px-8 py-4 rounded-2xl shadow-lg shadow-mint-500/30 transform hover:-translate-y-1 transition active:scale-95 border-b-4 border-teal-700">
-                    게임 도전하기! 🚀
-                </button>
-            </div>
-
-            <!-- 주기율표 & 원소기호 표기 규칙 안내 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-navy-900 text-white rounded-2xl p-5 shadow-md">
-                    <h3 class="font-display text-xl text-lemon-400 flex items-center gap-2 mb-3">
-                        <span>📊</span> 주기율표 쉽게 이해하기
-                    </h3>
-                    <ul class="space-y-2 text-sm text-slate-200 leading-relaxed">
-                        <li class="flex items-start gap-2">
-                            <span class="bg-mint-500 text-navy-900 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5 shrink-0">족</span>
-                            <span><strong>세로줄(1~18족)</strong>: 성질이 비슷한 원소들이 모여 있어요. (예: 18족 비활성 기체)</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="bg-mint-500 text-navy-900 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5 shrink-0">주기</span>
-                            <span><strong>가로줄(1~7주기)</strong>: 원자 번호가 커지는 순서대로 왼쪽에서 오른쪽으로 배치해요.</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="bg-lemon-400 text-navy-900 font-bold text-xs px-1.5 py-0.5 rounded mt-0.5 shrink-0">분류</span>
-                            <span>왼쪽/가운데는 주로 <strong>금속 원소</strong>(Fe, Cu 등), 오른쪽 위는 주로 <strong>비금속 원소</strong>(O, N 등)예요.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200">
-                    <h3 class="font-display text-xl text-navy-900 flex items-center gap-2 mb-3">
-                        <span>✍️</span> 원소기호 표기 규칙
-                    </h3>
-                    <div class="space-y-3 text-sm text-slate-600">
-                        <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <div class="font-display text-3xl text-mint-600 bg-white w-14 h-14 rounded-xl flex items-center justify-center shadow-sm border border-mint-200">O</div>
-                            <div>
-                                <p class="font-bold text-navy-900">1. 첫 글자는 항상 <span class="text-mint-600">대문자</span>!</p>
-                                <p class="text-xs text-slate-500">산소(Oxygen) → O, 탄소(Carbon) → C</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <div class="font-display text-3xl text-navy-900 bg-white w-14 h-14 rounded-xl flex items-center justify-center shadow-sm border border-slate-200">
-                                <span class="text-mint-600">N</span><span class="text-amber-500">a</span>
-                            </div>
-                            <div>
-                                <p class="font-bold text-navy-900">2. 첫 글자가 겹치면 둘째 글자는 <span class="text-amber-500">소문자</span>!</p>
-                                <p class="text-xs text-slate-500">질소(N)와 겹치는 나트륨(Natrium) → Na</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 1~5단계 사전 학습 카드 뷰 -->
-            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-lg border border-slate-200">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <h3 class="font-display text-2xl text-navy-900 flex items-center gap-2">
-                        <span>📚</span> 단계별 원소 미리 익히기
-                    </h3>
-                    <p class="text-xs text-slate-500">카드를 보고 기호·이름·특징을 외워보세요!</p>
-                </div>
-
-                <!-- 단계 탭 -->
-                <div id="study-tabs" class="flex flex-wrap gap-2 mb-5">
-                    <!-- JS로 동적 생성 -->
-                </div>
-
-                <!-- 단계 설명 -->
-                <div id="study-stage-desc" class="bg-teal-50 text-teal-900 px-4 py-2.5 rounded-xl text-sm font-medium mb-4 border border-teal-100">
-                </div>
-
-                <!-- 원소 카드 그리드 -->
-                <div id="study-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                    <!-- JS로 동적 생성 -->
-                </div>
-            </div>
-
-            <!-- 하단 대형 시작 버튼 -->
-            <div class="text-center pt-2 pb-8">
-                <button onclick="showScreen('setup')" class="w-full sm:w-auto bg-gradient-to-r from-navy-900 to-slate-800 hover:from-slate-800 hover:to-navy-900 text-lemon-400 font-display text-2xl px-12 py-4 rounded-2xl shadow-xl transform hover:-translate-y-1 transition active:scale-95 border-b-4 border-lemon-400">
-                    준비 완료! 게임 도전하기! 🎮
-                </button>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             2. 게임 설정 화면
-        ================================================================== -->
-        <section id="screen-setup" class="hidden max-w-2xl mx-auto">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-4 border-navy-900 space-y-6">
-                <div class="text-center">
-                    <h2 class="font-display text-3xl text-navy-900">도전 설정하기</h2>
-                    <p class="text-sm text-slate-500 mt-1">플레이어와 게임 방식을 선택해 주세요.</p>
-                </div>
-
-                <!-- ① 인원 선택 -->
-                <div class="space-y-2">
-                    <label class="font-bold text-navy-900 text-sm flex items-center gap-2">
-                        <span class="bg-mint-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">1</span>
-                        인원 선택
-                    </label>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button type="button" onclick="selectMode(1)" id="btn-mode-1" class="setup-option active border-2 border-mint-500 bg-mint-50 text-navy-900 rounded-2xl p-4 font-bold transition text-center">
-                            <div class="text-2xl mb-1">🧑‍🔬</div>
-                            <div>1인용 도전</div>
-                            <div class="text-xs font-normal text-slate-500 mt-0.5">혼자서 5단계 마스터</div>
-                        </button>
-                        <button type="button" onclick="selectMode(2)" id="btn-mode-2" class="setup-option border-2 border-slate-200 bg-white text-slate-600 rounded-2xl p-4 font-bold transition text-center hover:border-mint-300">
-                            <div class="text-2xl mb-1">⚔️</div>
-                            <div>2인용 시합</div>
-                            <div class="text-xs font-normal text-slate-500 mt-0.5">친구와 번갈아 대결</div>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ② 이름 입력 -->
-                <div class="space-y-2">
-                    <label class="font-bold text-navy-900 text-sm flex items-center gap-2">
-                        <span class="bg-mint-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">2</span>
-                        이름 입력
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-slate-500 mb-1">플레이어 1 이름</label>
-                            <input type="text" id="input-p1" value="과학탐험가" maxlength="10" placeholder="이름을 입력하세요"
-                                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-mint-500 focus:outline-none font-bold text-navy-900">
-                        </div>
-                        <div id="p2-input-wrap" class="hidden">
-                            <label class="block text-xs text-slate-500 mb-1">플레이어 2 이름</label>
-                            <input type="text" id="input-p2" value="화학박사" maxlength="10" placeholder="상대 이름 입력"
-                                class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-lemon-500 focus:outline-none font-bold text-navy-900">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ③ 게임 스타일 선택 -->
-                <div class="space-y-2">
-                    <label class="font-bold text-navy-900 text-sm flex items-center gap-2">
-                        <span class="bg-mint-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs">3</span>
-                        게임 스타일 선택
-                    </label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button type="button" onclick="selectStyle('quiz')" id="btn-style-quiz" class="border-2 border-mint-500 bg-mint-50 text-navy-900 rounded-2xl p-4 font-bold transition text-left">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="text-2xl">❓</span>
-                                <span>기호 ↔ 이름 퀴즈</span>
-                            </div>
-                            <div class="text-xs font-normal text-slate-500">기호와 이름을 보고 맞추는 4지선다 혼합 퀴즈 (10문제)</div>
-                        </button>
-                        <button type="button" onclick="selectStyle('memory')" id="btn-style-memory" class="border-2 border-slate-200 bg-white text-slate-600 rounded-2xl p-4 font-bold transition text-left hover:border-mint-300">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="text-2xl">🃏</span>
-                                <span>카드 뒤집기 매칭</span>
-                            </div>
-                            <div class="text-xs font-normal text-slate-500">원소기호와 이름 카드의 짝을 찾는 메모리 게임 (20장)</div>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 버튼 -->
-                <div class="flex gap-3 pt-2">
-                    <button onclick="showScreen('intro')" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl transition">
-                        이전으로
-                    </button>
-                    <button onclick="startGame()" class="w-2/3 bg-gradient-to-r from-mint-500 to-teal-500 hover:from-mint-600 hover:to-teal-600 text-white font-display text-2xl py-3.5 rounded-2xl shadow-lg border-b-4 border-teal-700 transition active:scale-95">
-                        게임 시작!
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             3. 게임 플레이 화면
-        ================================================================== -->
-        <section id="screen-game" class="hidden space-y-5">
-            <!-- 상단 상태 바 -->
-            <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span id="game-stage-badge" class="bg-navy-900 text-lemon-400 font-display text-lg px-3.5 py-1 rounded-xl">1단계</span>
-                        <span id="game-stage-title" class="font-bold text-slate-700 text-sm sm:text-base">기초 원소 (1~10번)</span>
-                    </div>
-                    <div id="game-progress-text" class="text-xs sm:text-sm font-bold text-mint-600 bg-mint-50 px-3 py-1 rounded-full">
-                        진행: 0 / 10
-                    </div>
-                </div>
-
-                <!-- 진행률 바 -->
-                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div id="game-progress-bar" class="h-full bg-gradient-to-r from-mint-400 to-teal-500 transition-all duration-300" style="width: 0%"></div>
-                </div>
-
-                <!-- 플레이어 점수판 -->
-                <div id="scoreboard" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <!-- JS로 동적 갱신 -->
-                </div>
-            </div>
-
-            <!-- 퀴즈 게임 영역 -->
-            <div id="area-quiz" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-4 border-mint-500 max-w-2xl mx-auto text-center space-y-6">
-                <div id="quiz-turn-banner" class="hidden bg-lemon-400 text-navy-900 font-bold text-sm py-1.5 px-4 rounded-full inline-block">
-                </div>
-
-                <div>
-                    <p id="quiz-prompt-label" class="text-sm font-bold text-mint-600 mb-2">이 원소의 이름은 무엇일까요?</p>
-                    <div id="quiz-question-box" class="bg-navy-900 text-white rounded-2xl py-8 px-4 shadow-inner">
-                        <div id="quiz-question-text" class="font-display text-5xl sm:text-6xl tracking-wider text-lemon-400">H</div>
-                        <div id="quiz-question-sub" class="text-xs text-slate-400 mt-2">원자번호 1번</div>
-                    </div>
-                </div>
-
-                <!-- 4지선다 보기 -->
-                <div id="quiz-options" class="grid grid-cols-2 gap-3 sm:gap-4">
-                    <!-- JS로 동적 생성 -->
-                </div>
-
-                <!-- 피드백 및 힌트 박스 -->
-                <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-left text-sm border">
-                </div>
-
-                <!-- 다음 문제 버튼 -->
-                <button id="btn-next-question" onclick="nextQuizQuestion()" class="hidden w-full bg-navy-900 hover:bg-slate-800 text-white font-display text-xl py-3.5 rounded-2xl transition">
-                    다음 문제 →
-                </button>
-            </div>
-
-            <!-- 카드 뒤집기 메모리 게임 영역 -->
-            <div id="area-memory" class="hidden space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-teal-50 border border-teal-200 px-4 py-2.5 rounded-xl text-sm">
-                    <span class="font-bold text-teal-900">💡 원소기호 카드와 이름 카드를 짝지어 모두 뒤집어보세요!</span>
-                    <span class="font-bold text-navy-900 bg-white px-3 py-1 rounded-lg shadow-sm border border-teal-100">
-                        뒤집기 횟수: <span id="memory-flips" class="text-mint-600">0</span>회
-                    </span>
-                </div>
-
-                <!-- 20장 카드 그리드 (4x5 or 5x4) -->
-                <div id="memory-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-2.5 sm:gap-3.5">
-                    <!-- JS로 동적 생성 -->
-                </div>
-
-                <!-- 매칭 성공 시 힌트 토스트 -->
-                <div id="memory-toast" class="text-center h-8 font-bold text-sm text-teal-700 flex items-center justify-center">
-                </div>
-            </div>
-
-            <!-- 단계 클리어 모달/배너 -->
-            <div id="stage-clear-modal" class="hidden fixed inset-0 bg-navy-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl border-4 border-lemon-400 space-y-4 animate-correct">
-                    <div class="text-5xl" id="clear-modal-emoji">🎉</div>
-                    <h3 class="font-display text-3xl text-navy-900" id="clear-modal-title">1단계 클리어!</h3>
-                    <p class="text-slate-600 text-sm whitespace-pre-line" id="clear-modal-desc"></p>
-                    <div class="flex flex-col gap-2 pt-2">
-                        <button id="btn-stage-next" onclick="goNextStage()" class="w-full bg-gradient-to-r from-mint-500 to-teal-500 text-white font-display text-xl py-3.5 rounded-2xl shadow-lg border-b-4 border-teal-700 transition">
-                            다음 단계 도전! →
-                        </button>
-                        <button id="btn-stage-retry" onclick="retryStage()" class="hidden w-full bg-lemon-400 text-navy-900 font-display text-xl py-3.5 rounded-2xl shadow-lg border-b-4 border-amber-500 transition">
-                            다시 도전하기 🔄
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================
-             4. 최종 클리어 (5단계 완료) & 상장 화면
-        ================================================================== -->
-        <section id="screen-complete" class="hidden space-y-6 max-w-3xl mx-auto pb-10">
-            <div class="text-center space-y-2 no-print">
-                <div class="inline-block bg-lemon-400 text-navy-900 font-bold text-sm px-4 py-1 rounded-full animate-bounce">
-                    🏆 모든 단계 완벽 클리어!
-                </div>
-                <h2 class="font-display text-3xl sm:text-4xl text-navy-900">축하합니다! 원소기호 마스터가 되었어요!</h2>
-                <p class="text-slate-600 text-sm sm:text-base">50개의 핵심 원소기호를 모두 정복한 대단한 실력이에요. 앞으로 중학교 과학 시간이 훨씬 쉬워질 거예요!</p>
-            </div>
-
-            <!-- 상장 영역 -->
-            <div id="certificate-area" class="certificate-border rounded-2xl p-6 sm:p-10 text-center relative overflow-hidden">
-                <!-- 장식 리본 / 메달 SVG -->
-                <div class="flex justify-center mb-3">
-                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-lemon-400 to-amber-500 flex items-center justify-center shadow-lg border-4 border-white">
-                        <svg class="w-11 h-11 text-navy-900" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <h3 class="font-display text-4xl sm:text-5xl text-navy-900 tracking-widest mb-2">상 장</h3>
-                <p class="text-amber-600 font-bold tracking-widest text-sm mb-6">원소기호 50 마스터 인증서</p>
-
-                <div class="my-6 space-y-2">
-                    <p class="text-slate-500 text-sm">수상자</p>
-                    <p id="cert-name" class="font-display text-3xl sm:text-4xl text-mint-600 border-b-2 border-navy-900/20 inline-block px-6 pb-1">과학탐험가</p>
-                </div>
-
-                <p id="cert-body" class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-lg mx-auto my-6">
-                    위 사람은 2022 개정 교육과정 중학교 과학 교과 수준의<br>
-                    <strong>핵심 원소기호 50개 마스터 게임</strong> 1단계부터 5단계까지<br>
-                    훌륭하게 통과하였으므로 이 상장을 수여합니다.
-                </p>
-
-                <div id="cert-stats" class="inline-flex flex-wrap justify-center gap-4 bg-white/80 px-6 py-3 rounded-xl border border-amber-200 text-sm font-bold text-navy-900 mb-6">
-                    <!-- JS로 총점/뒤집기 횟수 삽입 -->
-                </div>
-
-                <div class="mt-4 space-y-1 text-slate-600">
-                    <p id="cert-date" class="text-sm font-medium">2026년 12월 20일</p>
-                    <p class="font-display text-xl text-navy-900 mt-2">중등 과학 원소마스터 연구소장</p>
-                </div>
-            </div>
-
-            <!-- 하단 버튼 -->
-            <div class="flex flex-wrap justify-center gap-3 no-print">
-                <button onclick="window.print()" class="bg-navy-900 hover:bg-slate-800 text-white font-display text-xl px-6 py-3.5 rounded-2xl shadow-lg flex items-center gap-2 transition">
-                    🖨️ 상장 인쇄하기
-                </button>
-                <button onclick="showScreen('setup')" class="bg-mint-500 hover:bg-mint-600 text-white font-display text-xl px-6 py-3.5 rounded-2xl shadow-lg flex items-center gap-2 transition">
-                    🔄 다시 도전하기
-                </button>
-                <button onclick="showScreen('intro')" class="bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 font-display text-xl px-6 py-3.5 rounded-2xl shadow-sm transition">
-                    🏠 처음 화면으로
-                </button>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- =================================================================
-         JavaScript 로직
-    ================================================================== -->
-    <script>
-        // -------------------------------------------------------------
-        // 1. 50개 원소 데이터 (5단계, 단계별 10개)
-        // -------------------------------------------------------------
-        const STAGE_META = [
-            { stage: 1, title: "1단계: 기초 원소 (1~10번)", desc: "우주와 생명체를 이루는 가장 기본적인 1번~10번 원소들입니다." },
-            { stage: 2, title: "2단계: 필수 원소 (11~20번)", desc: "중학교 과학에서 가장 자주 만나는 11번~20번 필수 원소들입니다." },
-            { stage: 3, title: "3단계: 이온·금속 핵심 원소", desc: "우리 주변의 금속과 이온식에서 자주 쓰이는 핵심 원소들입니다." },
-            { stage: 4, title: "4단계: 분자·화합물·할로젠", desc: "할로젠 원소와 다양한 화합물·특수 소재로 쓰이는 원소들입니다." },
-            { stage: 5, title: "5단계: 심화·생활 속 원소", desc: "첨단 산업과 에너지, 생활 속에서 발견되는 심화 원소들입니다." }
-        ];
-
-        const ELEMENTS = [
-            // 1단계 (1~10번)
-            { stage: 1, num: 1, symbol: "H", name: "수소", hint: "우주에서 가장 가볍고 많은 기체로, 물(H₂O)을 구성해요." },
-            { stage: 1, num: 2, symbol: "He", name: "헬륨", hint: "공기보다 가볍고 불이 붙지 않아 풍선이나 비행선에 써요." },
-            { stage: 1, num: 3, symbol: "Li", name: "리튬", hint: "가장 가벼운 금속으로, 스마트폰 배터리(이차전지)에 쓰여요." },
-            { stage: 1, num: 4, symbol: "Be", name: "베릴륨", hint: "가볍고 단단해 항공우주 장비나 스프링 합금에 쓰여요." },
-            { stage: 1, num: 5, symbol: "B", name: "붕소", hint: "붕산, 내열 유리, 반도체 제조 등에 활용되는 원소예요." },
-            { stage: 1, num: 6, symbol: "C", name: "탄소", hint: "연필심(흑연)과 다이아몬드를 이루며 모든 생명체의 기본이에요." },
-            { stage: 1, num: 7, symbol: "N", name: "질소", hint: "공기의 약 78%를 차지하고 과자 봉지 충전재로 쓰여요." },
-            { stage: 1, num: 8, symbol: "O", name: "산소", hint: "공기의 약 21%를 차지하며 호흡과 연소에 꼭 필요해요." },
-            { stage: 1, num: 9, symbol: "F", name: "플루오린", hint: "충치 예방을 위해 치약이나 수돗물에 넣는 할로젠 원소예요." },
-            { stage: 1, num: 10, symbol: "Ne", name: "네온", hint: "전기를 통하면 붉은빛을 내어 네온사인 간판에 쓰여요." },
-
-            // 2단계 (11~20번)
-            { stage: 2, num: 11, symbol: "Na", name: "나트륨", hint: "소금(NaCl)의 성분이며 물과 격렬하게 반응하는 금속이에요." },
-            { stage: 2, num: 12, symbol: "Mg", name: "마그네슘", hint: "엽록소의 중심 성분이며 불꽃이 매우 밝은 백색으로 타요." },
-            { stage: 2, num: 13, symbol: "Al", name: "알루미늄", hint: "가볍고 녹이 잘 슬지 않아 음료수 캔이나 호일에 쓰여요." },
-            { stage: 2, num: 14, symbol: "Si", name: "규소", hint: "모래와 유리의 주성분이며 컴퓨터 반도체 칩을 만들어요." },
-            { stage: 2, num: 15, symbol: "P", name: "인", hint: "성냥개비 머리나 뼈, DNA를 구성하는 중요한 원소예요." },
-            { stage: 2, num: 16, symbol: "S", name: "황", hint: "노란색 고체로 온천 냄새나 화약, 고무 가황에 쓰여요." },
-            { stage: 2, num: 17, symbol: "Cl", name: "염소", hint: "수영장 물 소독에 쓰이며 소금(NaCl)을 이루는 원소예요." },
-            { stage: 2, num: 18, symbol: "Ar", name: "아르곤", hint: "반응성이 없는 18족 기체로 백열전구 내부에 채워요." },
-            { stage: 2, num: 19, symbol: "K", name: "칼륨", hint: "바나나에 많고 식물 비료의 핵심 성분인 반응성 큰 금속이에요." },
-            { stage: 2, num: 20, symbol: "Ca", name: "칼슘", hint: "뼈와 치아, 조개껍데기, 석회석의 주성분이에요." },
-
-            // 3단계 (이온·금속 핵심 원소)
-            { stage: 3, num: 26, symbol: "Fe", name: "철", hint: "건축물과 자동차, 혈액 속 헤모글로빈의 필수 금속이에요." },
-            { stage: 3, num: 29, symbol: "Cu", name: "구리", hint: "전기가 아주 잘 통해 전선이나 동전에 쓰이는 붉은 금속이에요." },
-            { stage: 3, num: 30, symbol: "Zn", name: "아연", hint: "철의 녹을 막는 도금이나 건전지에 많이 쓰이는 금속이에요." },
-            { stage: 3, num: 47, symbol: "Ag", name: "은", hint: "금속 중 전기와 열을 가장 잘 전달하며 장신구에 쓰여요." },
-            { stage: 3, num: 79, symbol: "Au", name: "금", hint: "녹슬지 않고 아름답게 빛나 장신구와 전자기기 접점에 써요." },
-            { stage: 3, num: 82, symbol: "Pb", name: "납", hint: "무겁고 밀도가 높아 방사선 차폐제나 자동차 배터리에 써요." },
-            { stage: 3, num: 80, symbol: "Hg", name: "수은", hint: "상온에서 유일하게 액체 상태로 존재하는 금속 원소예요." },
-            { stage: 3, num: 50, symbol: "Sn", name: "주석", hint: "구리와 합금해 청동을 만들거나 통조림 캔 도금에 쓰여요." },
-            { stage: 3, num: 28, symbol: "Ni", name: "니켈", hint: "자석에 붙으며 동전, 스테인리스강, 배터리에 쓰여요." },
-            { stage: 3, num: 27, symbol: "Co", name: "코발트", hint: "파란색 안료와 강력한 자석, 이차전지에 활용되는 금속이에요." },
-
-            // 4단계 (분자·화합물·할로젠 원소)
-            { stage: 4, num: 35, symbol: "Br", name: "브로민", hint: "상온에서 적갈색 액체로 존재하는 유일한 비금속 원소예요." },
-            { stage: 4, num: 53, symbol: "I", name: "아이오딘", hint: "녹말과 반응하면 청람색이 되며 상처 소독약에 쓰여요." },
-            { stage: 4, num: 56, symbol: "Ba", name: "바륨", hint: "위장 X선 검사 조영제나 초록색 불꽃놀이에 쓰여요." },
-            { stage: 4, num: 38, symbol: "Sr", name: "스트론튬", hint: "붉은색 불꽃 반응 색을 내어 불꽃놀이에 사용돼요." },
-            { stage: 4, num: 24, symbol: "Cr", name: "크로뮴", hint: "반짝이고 녹이 슬지 않아 자동차 부품 도금에 쓰여요." },
-            { stage: 4, num: 25, symbol: "Mn", name: "망가니즈", hint: "강철을 단단하게 만드는 합금과 건전지에 쓰이는 금속이에요." },
-            { stage: 4, num: 78, symbol: "Pt", name: "백금", hint: "매우 귀한 은백색 금속으로 장신구와 자동차 촉매에 쓰여요." },
-            { stage: 4, num: 22, symbol: "Ti", name: "타이타늄", hint: "가볍고 튼튼하며 인체에 무해해 인공관절, 항공기에 쓰여요." },
-            { stage: 4, num: 74, symbol: "W", name: "텅스텐", hint: "녹는점이 가장 높아 옛날 백열전구 필라멘트로 쓰였어요." },
-            { stage: 4, num: 55, symbol: "Cs", name: "세슘", hint: "가장 정확한 시계인 원자시계의 기준이 되는 알칼리 금속이에요." },
-
-            // 5단계 (심화·생활 속 원소)
-            { stage: 5, num: 37, symbol: "Rb", name: "루비듐", hint: "물과 격렬히 반응하는 알칼리 금속으로 원자시계 등에 쓰여요." },
-            { stage: 5, num: 48, symbol: "Cd", name: "카드뮴", hint: "노란색 안료나 충전식 건전지에 쓰이지만 독성이 있어 주의해요." },
-            { stage: 5, num: 92, symbol: "U", name: "우라늄", hint: "원자력 발전소의 핵연료로 사용되는 방사성 원소예요." },
-            { stage: 5, num: 88, symbol: "Ra", name: "라듐", hint: "마리 퀴리가 발견한 원소로 강한 방사선을 방출해요." },
-            { stage: 5, num: 36, symbol: "Kr", name: "크립톤", hint: "반응성이 없는 18족 기체로 카메라 플래시나 조명에 쓰여요." },
-            { stage: 5, num: 54, symbol: "Xe", name: "제논", hint: "밝은 백색 빛을 내어 자동차 헤드램프에 쓰이는 비활성 기체예요." },
-            { stage: 5, num: 86, symbol: "Rn", name: "라돈", hint: "토양이나 건축자재에서 나올 수 있는 무색의 방사성 기체예요." },
-            { stage: 5, num: 31, symbol: "Ga", name: "갈륨", hint: "녹는점이 약 30°C로 낮아 손바닥 위에서도 녹는 신기한 금속이에요." },
-            { stage: 5, num: 32, symbol: "Ge", name: "저마늄", hint: "광섬유와 반도체 재료로 널리 쓰이는 준금속 원소예요." },
-            { stage: 5, num: 33, symbol: "As", name: "비소", hint: "반도체 소재로 쓰이지만 옛날 사약의 재료로도 알려진 독성 원소예요." }
-        ];
-
-        // -------------------------------------------------------------
-        // 2. 전역 상태 변수
-        // -------------------------------------------------------------
-        let gameState = {
-            mode: 1,              // 1: 1인용, 2: 2인용
-            style: 'quiz',        // 'quiz' | 'memory'
-            p1Name: '과학탐험가',
-            p2Name: '화학박사',
-            currentStage: 1,      // 1 ~ 5
-            currentTurn: 1,       // 1 또는 2 (2인용)
-            p1TotalScore: 0,
-            p2TotalScore: 0,
-            p1StageScore: 0,
-            p2StageScore: 0,
-            totalFlips: 0,        // 메모리 게임 총 뒤집기 횟수
-            stageFlips: 0
-        };
-
-        // 퀴즈 상태
-        let quizList = [];
-        let quizIndex = 0;
-        let quizAnswered = false;
-
-        // 메모리 카드 게임 상태
-        let flippedCards = [];
-        let matchedPairs = 0;
-        let lockBoard = false;
-
-        // -------------------------------------------------------------
-        // 3. 화면 전환 및 초기 학습 화면 렌더링
-        // -------------------------------------------------------------
-        function showScreen(name) {
-            ['intro', 'setup', 'game', 'complete'].forEach(id => {
-                document.getElementById(`screen-${id}`).classList.add('hidden');
-            });
-            document.getElementById(`screen-${name}`).classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            if (name !== 'complete') {
-                stopConfetti();
-            }
-        }
-
-        function initStudyTabs() {
-            const tabsEl = document.getElementById('study-tabs');
-            tabsEl.innerHTML = '';
-            STAGE_META.forEach(meta => {
-                const btn = document.createElement('button');
-                btn.id = `study-tab-${meta.stage}`;
-                btn.className = `px-4 py-2 rounded-xl font-bold text-sm transition border-2`;
-                btn.textContent = `${meta.stage}단계`;
-                btn.onclick = () => renderStudyStage(meta.stage);
-                tabsEl.appendChild(btn);
-            });
-            renderStudyStage(1);
-        }
-
-        function renderStudyStage(stageNum) {
-            // 탭 활성화 스타일
-            STAGE_META.forEach(meta => {
-                const btn = document.getElementById(`study-tab-${meta.stage}`);
-                if (meta.stage === stageNum) {
-                    btn.className = 'px-4 py-2 rounded-xl font-bold text-sm transition border-2 bg-navy-900 text-lemon-400 border-navy-900 shadow-sm';
-                } else {
-                    btn.className = 'px-4 py-2 rounded-xl font-bold text-sm transition border-2 bg-slate-50 text-slate-600 border-slate-200 hover:border-mint-400';
-                }
-            });
-
-            const meta = STAGE_META.find(m => m.stage === stageNum);
-            document.getElementById('study-stage-desc').textContent = `📌 ${meta.title} — ${meta.desc}`;
-
-            const grid = document.getElementById('study-grid');
-            grid.innerHTML = '';
-            ELEMENTS.filter(e => e.stage === stageNum).forEach(el => {
-                const card = document.createElement('div');
-                card.className = 'bg-slate-50 hover:bg-mint-50 border-2 border-slate-200 hover:border-mint-400 rounded-2xl p-3 text-center transition transform hover:-translate-y-1 flex flex-col justify-between';
-                card.innerHTML = `
-                    <div class="flex justify-between items-center text-[11px] font-bold text-slate-400">
-                        <span>No.${el.num}</span>
-                        <span class="w-2 h-2 rounded-full bg-mint-400"></span>
-                    </div>
-                    <div class="font-display text-4xl text-navy-900 my-1">${el.symbol}</div>
-                    <div class="font-bold text-mint-600 text-sm mb-1.5">${el.name}</div>
-                    <div class="text-[11px] text-slate-500 leading-snug break-keep">${el.hint}</div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // -------------------------------------------------------------
-        // 4. 게임 설정 화면 로직
-        // -------------------------------------------------------------
-        function selectMode(mode) {
-            gameState.mode = mode;
-            const b1 = document.getElementById('btn-mode-1');
-            const b2 = document.getElementById('btn-mode-2');
-            const p2Wrap = document.getElementById('p2-input-wrap');
-
-            if (mode === 1) {
-                b1.className = 'setup-option active border-2 border-mint-500 bg-mint-50 text-navy-900 rounded-2xl p-4 font-bold transition text-center';
-                b2.className = 'setup-option border-2 border-slate-200 bg-white text-slate-600 rounded-2xl p-4 font-bold transition text-center hover:border-mint-300';
-                p2Wrap.classList.add('hidden');
-            } else {
-                b2.className = 'setup-option active border-2 border-mint-500 bg-mint-50 text-navy-900 rounded-2xl p-4 font-bold transition text-center';
-                b1.className = 'setup-option border-2 border-slate-200 bg-white text-slate-600 rounded-2xl p-4 font-bold transition text-center hover:border-mint-300';
-                p2Wrap.classList.remove('hidden');
-            }
-        }
-
-        function selectStyle(style) {
-            gameState.style = style;
-            const bQuiz = document.getElementById('btn-style-quiz');
-            const bMem = document.getElementById('btn-style-memory');
-
-            if (style === 'quiz') {
-                bQuiz.className = 'border-2 border-mint-500 bg-mint-50 text-navy-900 rounded-2xl p-4 font-bold transition text-left';
-                bMem.className = 'border-2 border-slate-200 bg-white text-slate-600 rounded-2xl p-4 font-bold transition text-left hover:border-mint-300';
-            } else {
-                bMem.className = 'border-2 border-mint-500 bg-mint-50 text-navy-900 rounded-2xl p-4 font-bold transition text-left';
-                bQuiz.className = 'border-2 border-slate-200 bg-white text-slate-600 rounded-2xl p-4 font-bold transition text-left hover:border-mint-300';
-            }
-        }
-
-        function startGame() {
-            const p1 = document.getElementById('input-p1').value.trim();
-            const p2 = document.getElementById('input-p2').value.trim();
-            gameState.p1Name = p1 || '과학탐험가';
-            gameState.p2Name = p2 || '화학박사';
-            gameState.currentStage = 1;
-            gameState.p1TotalScore = 0;
-            gameState.p2TotalScore = 0;
-            gameState.totalFlips = 0;
-
-            showScreen('game');
-            startStage(1);
-        }
-
-        // -------------------------------------------------------------
-        // 5. 단계 시작 및 공통 UI 업데이트
-        // -------------------------------------------------------------
-        function startStage(stageNum) {
-            gameState.currentStage = stageNum;
-            gameState.currentTurn = 1;
-            gameState.p1StageScore = 0;
-            gameState.p2StageScore = 0;
-            gameState.stageFlips = 0;
-
-            document.getElementById('stage-clear-modal').classList.add('hidden');
-            const meta = STAGE_META.find(m => m.stage === stageNum);
-            document.getElementById('game-stage-badge').textContent = `${stageNum}단계`;
-            document.getElementById('game-stage-title').textContent = meta.title.split(': ')[1];
-
-            updateScoreboard();
-
-            if (gameState.style === 'quiz') {
-                document.getElementById('area-quiz').classList.remove('hidden');
-                document.getElementById('area-memory').classList.add('hidden');
-                initQuizStage(stageNum);
-            } else {
-                document.getElementById('area-quiz').classList.add('hidden');
-                document.getElementById('area-memory').classList.remove('hidden');
-                initMemoryStage(stageNum);
-            }
-        }
-
-        function updateScoreboard() {
-            const sb = document.getElementById('scoreboard');
-            if (gameState.mode === 1) {
-                sb.className = 'grid grid-cols-1 pt-1';
-                sb.innerHTML = `
-                    <div class="flex items-center justify-between bg-slate-50 border-2 border-mint-500 rounded-xl px-4 py-2.5">
-                        <div class="flex items-center gap-2 font-bold text-navy-900">
-                            <span class="text-lg">🧑‍🔬</span>
-                            <span>${gameState.p1Name}</span>
-                        </div>
-                        <div class="font-display text-xl text-mint-600">
-                            ${gameState.style === 'quiz' ? `${gameState.p1StageScore}점 (총 ${gameState.p1TotalScore}점)` : `${gameState.p1StageScore}쌍 발견`}
-                        </div>
-                    </div>
-                `;
-            } else {
-                sb.className = 'grid grid-cols-2 gap-3 pt-1';
-                const p1Active = gameState.currentTurn === 1 ? 'border-mint-500 bg-mint-50 ring-2 ring-mint-300' : 'border-slate-200 bg-slate-50 opacity-80';
-                const p2Active = gameState.currentTurn === 2 ? 'border-lemon-500 bg-amber-50 ring-2 ring-lemon-300' : 'border-slate-200 bg-slate-50 opacity-80';
-                sb.innerHTML = `
-                    <div class="flex items-center justify-between border-2 ${p1Active} rounded-xl px-3 py-2 transition">
-                        <div class="font-bold text-sm text-navy-900 truncate">
-                            ${gameState.currentTurn === 1 ? '👉 ' : ''}${gameState.p1Name}
-                        </div>
-                        <div class="font-display text-lg text-mint-600 shrink-0">${gameState.p1StageScore}점</div>
-                    </div>
-                    <div class="flex items-center justify-between border-2 ${p2Active} rounded-xl px-3 py-2 transition">
-                        <div class="font-bold text-sm text-navy-900 truncate">
-                            ${gameState.currentTurn === 2 ? '👉 ' : ''}${gameState.p2Name}
-                        </div>
-                        <div class="font-display text-lg text-amber-600 shrink-0">${gameState.p2StageScore}점</div>
-                    </div>
-                `;
-            }
-        }
-
-        function updateProgress(current, total) {
-            document.getElementById('game-progress-text').textContent = `진행: ${current} / ${total}`;
-            const pct = Math.round((current / total) * 100);
-            document.getElementById('game-progress-bar').style.width = `${pct}%`;
-        }
-
-        function shuffle(arr) {
-            const a = [...arr];
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
-        }
-
-        // -------------------------------------------------------------
-        // 6. 게임 스타일 A: 기호 ↔ 이름 퀴즈
-        // -------------------------------------------------------------
-        function initQuizStage(stageNum) {
-            const stageEls = ELEMENTS.filter(e => e.stage === stageNum);
-            quizList = shuffle(stageEls).map(el => ({
-                element: el,
-                // 랜덤하게 '기호->이름' 또는 '이름->기호' 혼합 출제
-                askType: Math.random() < 0.5 ? 'symbolToName' : 'nameToSymbol'
-            }));
-            quizIndex = 0;
-            renderQuizQuestion();
-        }
-
-        function renderQuizQuestion() {
-            quizAnswered = false;
-            const q = quizList[quizIndex];
-            const el = q.element;
-            updateProgress(quizIndex, quizList.length);
-            updateScoreboard();
-
-            const turnBanner = document.getElementById('quiz-turn-banner');
-            if (gameState.mode === 2) {
-                const name = gameState.currentTurn === 1 ? gameState.p1Name : gameState.p2Name;
-                turnBanner.textContent = `🔔 ${name}님의 차례입니다!`;
-                turnBanner.classList.remove('hidden');
-            } else {
-                turnBanner.classList.add('hidden');
-            }
-
-            const label = document.getElementById('quiz-prompt-label');
-            const qText = document.getElementById('quiz-question-text');
-            const qSub = document.getElementById('quiz-question-sub');
-            const qBox = document.getElementById('quiz-question-box');
-            qBox.classList.remove('animate-correct', 'animate-shake');
-
-            if (q.askType === 'symbolToName') {
-                label.textContent = '이 원소기호의 이름은 무엇일까요?';
-                qText.textContent = el.symbol;
-                qSub.textContent = `원자번호 ${el.num}번`;
-            } else {
-                label.textContent = '이 원소의 기호는 무엇일까요?';
-                qText.textContent = el.name;
-                qSub.textContent = `원자번호 ${el.num}번`;
-            }
-
-            // 오답 보기 3개 추출 (전체 50개 중 중복 없이)
-            const others = shuffle(ELEMENTS.filter(item => item.symbol !== el.symbol)).slice(0, 3);
-            const choices = shuffle([el, ...others]);
-
-            const optsDiv = document.getElementById('quiz-options');
-            optsDiv.innerHTML = '';
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.className = 'quiz-opt bg-slate-50 hover:bg-mint-50 border-2 border-slate-200 hover:border-mint-400 text-navy-900 font-display text-2xl sm:text-3xl py-4 rounded-2xl shadow-sm transition active:scale-95';
-                btn.textContent = q.askType === 'symbolToName' ? choice.name : choice.symbol;
-                btn.onclick = () => checkQuizAnswer(btn, choice.symbol === el.symbol, el);
-                optsDiv.appendChild(btn);
-            });
-
-            document.getElementById('quiz-feedback').classList.add('hidden');
-            document.getElementById('btn-next-question').classList.add('hidden');
-        }
-
-        function checkQuizAnswer(btn, isCorrect, el) {
-            if (quizAnswered) return;
-            quizAnswered = true;
-
-            const feedback = document.getElementById('quiz-feedback');
-            const qBox = document.getElementById('quiz-question-box');
-            const allBtns = document.querySelectorAll('.quiz-opt');
-            allBtns.forEach(b => b.disabled = true);
-
-            if (isCorrect) {
-                btn.className = 'quiz-opt bg-mint-500 text-white border-2 border-teal-600 font-display text-2xl sm:text-3xl py-4 rounded-2xl shadow-md animate-correct';
-                qBox.classList.add('animate-correct');
-                feedback.className = 'rounded-2xl p-4 text-left text-sm border bg-teal-50 border-teal-200 text-teal-900';
-                feedback.innerHTML = `<strong>⭕ 정답입니다!</strong> <span class="font-bold">[${el.symbol} - ${el.name}]</span><br><span class="text-xs text-teal-700">💡 ${el.hint}</span>`;
-
-                if (gameState.currentTurn === 1) {
-                    gameState.p1StageScore += 10;
-                    gameState.p1TotalScore += 10;
-                } else {
-                    gameState.p2StageScore += 10;
-                    gameState.p2TotalScore += 10;
-                }
-            } else {
-                btn.className = 'quiz-opt bg-rose-500 text-white border-2 border-rose-600 font-display text-2xl sm:text-3xl py-4 rounded-2xl shadow-md animate-shake';
-                qBox.classList.add('animate-shake');
-                // 정답 보기 강조
-                allBtns.forEach(b => {
-                    if (b.textContent === el.name || b.textContent === el.symbol) {
-                        b.className = 'quiz-opt bg-mint-100 text-teal-900 border-2 border-mint-500 font-display text-2xl sm:text-3xl py-4 rounded-2xl';
-                    }
-                });
-                feedback.className = 'rounded-2xl p-4 text-left text-sm border bg-rose-50 border-rose-200 text-rose-900';
-                feedback.innerHTML = `<strong>❌ 아쉬워요!</strong> 정답은 <span class="font-bold">[${el.symbol} - ${el.name}]</span> 입니다.<br><span class="text-xs text-rose-700">💡 힌트: ${el.hint}</span>`;
-            }
-
-            feedback.classList.remove('hidden');
-            updateScoreboard();
-            updateProgress(quizIndex + 1, quizList.length);
-
-            const nextBtn = document.getElementById('btn-next-question');
-            nextBtn.textContent = quizIndex + 1 < quizList.length ? '다음 문제 →' : '단계 결과 보기 🎉';
-            nextBtn.classList.remove('hidden');
-        }
-
-        function nextQuizQuestion() {
-            quizIndex++;
-            if (quizIndex < quizList.length) {
-                if (gameState.mode === 2) {
-                    gameState.currentTurn = gameState.currentTurn === 1 ? 2 : 1;
-                }
-                renderQuizQuestion();
-            } else {
-                finishStage();
-            }
-        }
-
-        // -------------------------------------------------------------
-        // 7. 게임 스타일 B: 카드 뒤집기 매칭 (메모리 게임)
-        // -------------------------------------------------------------
-        function initMemoryStage(stageNum) {
-            const stageEls = ELEMENTS.filter(e => e.stage === stageNum);
-            flippedCards = [];
-            matchedPairs = 0;
-            lockBoard = false;
-            gameState.stageFlips = 0;
-
-            document.getElementById('memory-flips').textContent = '0';
-            document.getElementById('memory-toast').textContent = gameState.mode === 2
-                ? `🔔 ${gameState.p1Name}님부터 카드를 2장 뒤집어보세요!`
-                : '카드를 2장 뒤집어 짝을 맞춰보세요!';
-            updateProgress(0, 10);
-
-            // 10개 원소 -> 기호 카드 10장 + 이름 카드 10장 = 총 20장
-            let cards = [];
-            stageEls.forEach(el => {
-                cards.push({ id: el.symbol, type: 'symbol', text: el.symbol, element: el });
-                cards.push({ id: el.symbol, type: 'name', text: el.name, element: el });
-            });
-            cards = shuffle(cards);
-
-            const grid = document.getElementById('memory-grid');
-            grid.innerHTML = '';
-            cards.forEach((c, idx) => {
-                const container = document.createElement('div');
-                container.className = 'card-container perspective h-20 sm:h-24';
-                container.dataset.id = c.id;
-                container.dataset.idx = idx;
-
-                container.innerHTML = `
-                    <div class="card-inner">
-                        <div class="card-front">
-                            <span class="font-display text-2xl sm:text-3xl opacity-80">?</span>
-                        </div>
-                        <div class="card-back px-1">
-                            <span class="text-[10px] font-bold ${c.type === 'symbol' ? 'text-mint-600' : 'text-amber-500'} mb-0.5">
-                                ${c.type === 'symbol' ? '원소기호' : '원소이름'}
-                            </span>
-                            <span class="font-display ${c.type === 'symbol' ? 'text-2xl sm:text-3xl text-navy-900' : 'text-lg sm:text-xl text-teal-700'} leading-tight break-keep">
-                                ${c.text}
-                            </span>
-                        </div>
-                    </div>
-                `;
-                container.onclick = () => flipMemoryCard(container, c);
-                grid.appendChild(container);
-            });
-        }
-
-        function flipMemoryCard(container, cardData) {
-            if (lockBoard) return;
-            if (container.classList.contains('flipped') || container.classList.contains('matched')) return;
-
-            container.classList.add('flipped');
-            flippedCards.push({ container, data: cardData });
-
-            if (flippedCards.length === 2) {
-                gameState.stageFlips++;
-                gameState.totalFlips++;
-                document.getElementById('memory-flips').textContent = gameState.stageFlips;
-
-                const [first, second] = flippedCards;
-                if (first.data.id === second.data.id) {
-                    // 매칭 성공!
-                    first.container.classList.add('matched');
-                    second.container.classList.add('matched');
-                    matchedPairs++;
-                    updateProgress(matchedPairs, 10);
-
-                    const el = first.data.element;
-                    document.getElementById('memory-toast').innerHTML = `✨ 성공! [${el.symbol} - ${el.name}] ${el.hint}`;
-
-                    if (gameState.currentTurn === 1) {
-                        gameState.p1StageScore++;
-                        gameState.p1TotalScore++;
-                    } else {
-                        gameState.p2StageScore++;
-                        gameState.p2TotalScore++;
-                    }
-                    updateScoreboard();
-                    flippedCards = [];
-
-                    if (matchedPairs === 10) {
-                        setTimeout(() => finishStage(), 700);
-                    }
-                } else {
-                    // 매칭 실패 -> 다시 뒤집기
-                    lockBoard = true;
-                    document.getElementById('memory-toast').textContent = '😅 짝이 맞지 않아요. 위치를 잘 기억해두세요!';
-                    setTimeout(() => {
-                        first.container.classList.remove('flipped');
-                        second.container.classList.remove('flipped');
-                        flippedCards = [];
-                        lockBoard = false;
-
-                        if (gameState.mode === 2) {
-                            gameState.currentTurn = gameState.currentTurn === 1 ? 2 : 1;
-                            updateScoreboard();
-                            const turnName = gameState.currentTurn === 1 ? gameState.p1Name : gameState.p2Name;
-                            document.getElementById('memory-toast').textContent = `🔔 ${turnName}님의 차례입니다!`;
-                        }
-                    }, 900);
-                }
-            }
-        }
-
-        // -------------------------------------------------------------
-        // 8. 단계 클리어 및 최종 상장 화면
-        // -------------------------------------------------------------
-        function finishStage() {
-            const modal = document.getElementById('stage-clear-modal');
-            const emoji = document.getElementById('clear-modal-emoji');
-            const title = document.getElementById('clear-modal-title');
-            const desc = document.getElementById('clear-modal-desc');
-            const btnNext = document.getElementById('btn-stage-next');
-            const btnRetry = document.getElementById('btn-stage-retry');
-
-            btnRetry.classList.add('hidden');
-            btnNext.classList.remove('hidden');
-            btnNext.textContent = gameState.currentStage < 5 ? '다음 단계 도전! →' : '최종 상장 받기! 🏆';
-
-            if (gameState.mode === 1) {
-                if (gameState.style === 'quiz') {
-                    const passed = gameState.p1StageScore >= 60;
-                    emoji.textContent = passed ? '🎉' : '💪';
-                    title.textContent = passed ? `${gameState.currentStage}단계 클리어!` : `${gameState.currentStage}단계 조금만 더!`;
-                    desc.textContent = passed
-                        ? `${gameState.p1Name}님, 100점 만점에 ${gameState.p1StageScore}점을 획득했어요!\n멋지게 다음 단계로 나아가볼까요?`
-                        : `${gameState.p1Name}님, 현재 점수는 ${gameState.p1StageScore}점이에요.\n60점 이상 획득하면 다음 단계로 넘어갈 수 있어요!`;
-                    if (!passed) {
-                        btnNext.classList.add('hidden');
-                        btnRetry.classList.remove('hidden');
-                    }
-                } else {
-                    emoji.textContent = '🎉';
-                    title.textContent = `${gameState.currentStage}단계 매칭 완료!`;
-                    desc.textContent = `${gameState.p1Name}님, 총 ${gameState.stageFlips}번의 뒤집기로 10쌍을 모두 맞췄어요!`;
-                }
-            } else {
-                // 2인용 시합 결과
-                emoji.textContent = '🏆';
-                title.textContent = `${gameState.currentStage}단계 대결 종료!`;
-                let winnerText = '';
-                if (gameState.p1StageScore > gameState.p2StageScore) {
-                    winnerText = `🥇 승자: ${gameState.p1Name}!`;
-                } else if (gameState.p2StageScore > gameState.p1StageScore) {
-                    winnerText = `🥇 승자: ${gameState.p2Name}!`;
-                } else {
-                    winnerText = `🤝 멋진 무승부!`;
-                }
-                const unit = gameState.style === 'quiz' ? '점' : '쌍';
-                desc.textContent = `${winnerText}\n${gameState.p1Name} (${gameState.p1StageScore}${unit}) vs ${gameState.p2Name} (${gameState.p2StageScore}${unit})`;
-            }
-
-            modal.classList.remove('hidden');
-        }
-
-        function retryStage() {
-            // 1인용 퀴즈 재도전 시 해당 단계 점수만큼 총점에서 차감
-            gameState.p1TotalScore = Math.max(0, gameState.p1TotalScore - gameState.p1StageScore);
-            startStage(gameState.currentStage);
-        }
-
-        function goNextStage() {
-            if (gameState.currentStage < 5) {
-                startStage(gameState.currentStage + 1);
-            } else {
-                showFinalCertificate();
-            }
-        }
-
-        function showFinalCertificate() {
-            document.getElementById('stage-clear-modal').classList.add('hidden');
-            showScreen('complete');
-
-            const nameEl = document.getElementById('cert-name');
-            const statsEl = document.getElementById('cert-stats');
-            const dateEl = document.getElementById('cert-date');
-
-            const today = new Date();
-            dateEl.textContent = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
-
-            if (gameState.mode === 1) {
-                nameEl.textContent = gameState.p1Name;
-                if (gameState.style === 'quiz') {
-                    statsEl.innerHTML = `<span>🎮 기호↔이름 퀴즈</span> <span>•</span> <span class="text-mint-600">총점: ${gameState.p1TotalScore} / 500점</span>`;
-                } else {
-                    statsEl.innerHTML = `<span>🃏 카드 뒤집기 매칭</span> <span>•</span> <span class="text-mint-600">총 뒤집기 횟수: ${gameState.totalFlips}회</span>`;
-                }
-            } else {
-                let winner = '공동 우승';
-                if (gameState.p1TotalScore > gameState.p2TotalScore) winner = `${gameState.p1Name} 우승`;
-                else if (gameState.p2TotalScore > gameState.p1TotalScore) winner = `${gameState.p2Name} 우승`;
-
-                nameEl.textContent = `${gameState.p1Name} & ${gameState.p2Name}`;
-                const unit = gameState.style === 'quiz' ? '점' : '쌍';
-                statsEl.innerHTML = `
-                    <span class="text-amber-600">🏆 ${winner}</span>
-                    <span>•</span>
-                    <span>${gameState.p1Name}: ${gameState.p1TotalScore}${unit}</span>
-                    <span>vs</span>
-                    <span>${gameState.p2Name}: ${gameState.p2TotalScore}${unit}</span>
-                `;
-            }
-
-            startConfetti();
-        }
-
-        // -------------------------------------------------------------
-        // 9. 축하 폭죽(컨페티) Canvas 애니메이션
-        // -------------------------------------------------------------
-        let confettiAnimId = null;
-        let confettiParticles = [];
-
-        function startConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            canvas.classList.remove('hidden');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-
-            const colors = ['#2dd4bf', '#facc15', '#0f172a', '#fb7185', '#38bdf8', '#4ade80'];
-            confettiParticles = [];
-            for (let i = 0; i < 120; i++) {
-                confettiParticles.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height - canvas.height,
-                    w: Math.random() * 10 + 6,
-                    h: Math.random() * 6 + 4,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    speedY: Math.random() * 3 + 2,
-                    speedX: Math.random() * 2 - 1,
-                    angle: Math.random() * 360,
-                    spin: Math.random() * 6 - 3
-                });
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                confettiParticles.forEach(p => {
-                    p.y += p.speedY;
-                    p.x += p.speedX;
-                    p.angle += p.spin;
-                    if (p.y > canvas.height) {
-                        p.y = -10;
-                        p.x = Math.random() * canvas.width;
-                    }
-                    ctx.save();
-                    ctx.translate(p.x, p.y);
-                    ctx.rotate(p.angle * Math.PI / 180);
-                    ctx.fillStyle = p.color;
-                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                    ctx.restore();
-                });
-                confettiAnimId = requestAnimationFrame(draw);
-            }
-            draw();
-        }
-
-        function stopConfetti() {
-            if (confettiAnimId) {
-                cancelAnimationFrame(confettiAnimId);
-                confettiAnimId = null;
-            }
-            document.getElementById('confetti-canvas').classList.add('hidden');
-        }
-
-        // 페이지 로드 시 초기화
-        window.onload = function () {
-            initStudyTabs();
-        };
-        window.addEventListener('resize', () => {
-            const canvas = document.getElementById('confetti-canvas');
-            if (!canvas.classList.contains('hidden')) {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-        });
-    </script>
-</body>
-</html>
+    <!-- 1. 첫 화면: 주기율표 설명 & 미리 익히기 -->
+    <section id="screen-home" class="panel">
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>원소기호 표기 규칙</h3>
+          <p>첫 글자는 반드시 <b>대문자</b>로, 둘째 글자가 있을 때는 <b>소문자</b>로 씁니다. (예: H, He, Na, Cl)</p>
+        </div>
+        <div class="info-box">
+          <h3>주기율표의 구조</h3>
+          <p>가로줄은 <b>주기</b>(전자 껍질 수), 세로줄은 <b>족</b>(성질이 비슷한 원소 모임)입니다. 왼쪽은 금속, 오른쪽은 비금속이 많습니다.</p>
+        </div>
+        <div class="info-box">
+          <h3>단계별 상장 안내</h3>
+          <p><b>1~3단계</b> 통과 시 <b>기초 마스터 상장</b>, <b>4~5단계</b>까지 완료하면 <b>그랜드 마스터 상장</b>을 받을 수 있습니다!</p>
+        </div>
+      </div>
+
+      <div class="top-actions" style="margin-bottom: 18px;">
+        <button class="btn-accent" onclick="openPeriodicModal()">📊 전체 주기율표(1~108번) & 멘델레예프 보기</button>
+        <button class="btn-primary" onclick="goSetup()">🎮 게임 도전 시작하기</button>
+      </div>
+
+      <h3 style="margin: 10px 0 10px;">📚 단계별 원소 미리 익히기 (총 50개)</h3>
+      <div class="tabs" id="preview-tabs"></div>
+      <div class="elem-grid" id="preview-grid"></div>
+    </section>
+
+    <!-- 2. 게임 설정 화면 -->
+    <section id="screen-setup" class="panel hidden">
+      <h2 style="margin-top:0;">⚙️ 게임 설정</h2>
+
+      <div class="form-group">
+        <label>1. 플레이 인원 선택</label>
+        <div class="form-row">
+          <div class="select-card selected" id="mode-1p" onclick="setPlayerMode(1)">
+            <h4>🙋 1인용 도전</h4>
+            <p>혼자서 5단계 마스터에 도전</p>
+          </div>
+          <div class="select-card" id="mode-2p" onclick="setPlayerMode(2)">
+            <h4>🤝 2인용 시합</h4>
+            <p>번갈아 풀며 점수 대결</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>2. 이름 입력</label>
+        <div class="form-row">
+          <input type="text" id="p1-name" placeholder="플레이어 1 이름 (예: 김과학)" style="flex:1; min-width:180px;" />
+          <input type="text" id="p2-name" placeholder="플레이어 2 이름 (예: 이화학)" class="hidden" style="flex:1; min-width:180px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>3. 게임 스타일 선택</label>
+        <div class="form-row">
+          <div class="select-card selected" id="style-quiz" onclick="setGameStyle('quiz')">
+            <h4>⚡ 기호 ↔ 이름 퀴즈</h4>
+            <p>이름 보고 기호 / 기호 보고 이름 맞추기</p>
+          </div>
+          <div class="select-card" id="style-memory" onclick="setGameStyle('memory')">
+            <h4>🃏 카드 뒤집기 매칭</h4>
+            <p>최소한의 뒤집기 횟수로 짝 맞추기</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>4. 시작할 단계 선택</label>
+        <div class="tabs" id="start-stage-tabs"></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn-outline" onclick="showScreen('screen-home')">← 처음으로</button>
+        <button class="btn-primary" onclick="startGame()">🚀 게임 시작!</button>
+      </div>
+    </section>
+
+    <!-- 3. 게임 플레이 화면 -->
+    <section id="screen-game" class="panel hidden">
+      <div class="game-hud">
+        <div>
+          <strong id="hud-stage" style="font-size:1.1rem; color:var(--primary-dark);">1단계</strong>
+          <span id="hud-progress" style="margin-left:8px; color:var(--muted); font-size:0.95rem;"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;" id="hud-scores"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-outline btn-sm" onclick="restartCurrentStage()">🔄 이 단계 다시 시작</button>
+          <button class="btn-outline btn-sm" onclick="showScreen('screen-setup')">설정으로</button>
+        </div>
+      </div>
+
+      <!-- 퀴즈 영역 -->
+      <div id="area-quiz" class="hidden">
+        <div class="quiz-prompt">
+          <div class="q-label" id="quiz-label">원소 이름을 보고 기호를 선택하세요</div>
+          <div class="q-main" id="quiz-main">수소</div>
+        </div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="feedback" id="quiz-feedback"></div>
+      </div>
+
+      <!-- 카드 뒤집기 영역 -->
+      <div id="area-memory" class="hidden">
+        <div style="text-align:center; margin-bottom:12px; color:#334155; font-size:0.95rem;">
+          총 뒤집기 횟수: <b id="mem-flips">0</b>회 | 남은 짝: <b id="mem-remain">10</b>쌍
+        </div>
+        <div class="memory-grid" id="memory-grid"></div>
+        <div class="feedback" id="mem-feedback"></div>
+      </div>
+    </section>
+
+    <!-- 4. 단계 클리어 화면 -->
+    <section id="screen-stage-clear" class="panel hidden" style="text-align:center;">
+      <h2 id="clear-title" style="font-size:1.9rem; margin-bottom:8px;">🎉 단계 클리어!</h2>
+      <p id="clear-desc" style="font-size:1.1rem; color:#475569; margin-bottom:20px;"></p>
+      <div class="top-actions">
+        <button class="btn-outline" onclick="restartCurrentStage()">🔄 이 단계 다시 도전</button>
+        <button class="btn-primary" id="btn-next-stage" onclick="nextStage()">다음 단계로 →</button>
+      </div>
+    </section>
+
+    <!-- 5. 상장 화면 (1~3단계 기초 / 4~5단계 그랜드) -->
+    <section id="screen-cert" class="panel hidden">
+      <div class="cert-wrap" id="cert-card">
+        <div id="cert-badge" style="font-size:3rem;">🏅</div>
+        <div class="cert-title" id="cert-title">원소기호 기초 마스터 상장</div>
+        <div style="font-size:0.95rem; color:#64748b;" id="cert-sub">2022 개정 교육과정 중학교 과학</div>
+        <div class="cert-name" id="cert-names">김과학</div>
+        <div class="cert-body" id="cert-body"></div>
+        <div class="cert-meta" id="cert-date"></div>
+      </div>
+
+      <div class="top-actions no-print" style="margin-top:20px;">
+        <button class="btn-accent" onclick="window.print()">🖨️ 상장 인쇄하기</button>
+        <button class="btn-gold hidden" id="btn-go-advanced" onclick="startAdvanced()">🔥 4~5단계 심화 도전하기!</button>
+        <button class="btn-outline" onclick="restartCurrentStage()">🔄 현재 단계 다시 시작</button>
+        <button class="btn-outline" onclick="showScreen('screen-home')">🏠 처음으로</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 108개 원소 주기율표 모달 -->
+  <div id="periodic-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2 style="margin:0;">📊 전체 주기율표 (1~108번 원소)</h2>
+        <button class="btn-danger btn-sm" onclick="closePeriodicModal()">닫기 ✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted); margin:6px 0 0;">각 원소 칸을 클릭하면 이름과 원자번호, 분류를 확인할 수 있습니다.</p>
+
+      <div id="pt-selected-info" style="margin-top:10px; padding:10px 14px; background:#eff6ff; border-radius:10px; font-weight:700; color:var(--primary-dark);">
+        원소를 클릭해 정보를 확인해 보세요!
+      </div>
+
+      <div class="pt-scroll">
+        <div class="pt-grid" id="pt-grid-main"></div>
+        <div style="font-size:0.8rem; font-weight:700; margin:12px 0 4px; color:#475569;">란타넘족(57~71) / 악티늄족(89~103)</div>
+        <div class="pt-grid" id="pt-grid-f"></div>
+      </div>
+
+      <div class="mendeleev-box">
+        <strong>👨‍🔬 주기율표를 발견한 과학자: 드미트리 멘델레예프 (Dmitri Mendeleev, 1834~1907)</strong><br />
+        러시아의 화학자 멘델레예프는 1869년, 당시 알려진 63개의 원소를 <b>원자량 순서</b>대로 배열하면서 <b>성질이 비슷한 원소가 주기적으로 나타난다</b>는 사실을 발견해 최초의 주기율표를 발표했습니다. 놀라운 점은 아직 발견되지 않은 원소 자리를 <b>빈칸으로 남겨두고</b> 그 원소의 성질까지 예측했으며, 이후 갈륨(Ga)과 저마늄(Ge) 등이 발견되면서 그의 예측이 정확히 맞아떨어졌습니다! (현대 주기율표는 원자량 대신 <b>원자번호(양성자수)</b> 순서로 배열합니다.)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 50개 핵심 원소 (5단계 x 10개)
+    const stages = [
+      {
+        stage: 1,
+        title: "1단계: 기초 원소 (1~10번)",
+        elements: [
+          { n: 1, s: "H", k: "수소", h: "가장 가벼운 기체" },
+          { n: 2, s: "He", k: "헬륨", h: "풍선에 넣는 가벼운 기체" },
+          { n: 3, s: "Li", k: "리튬", h: "스마트폰 배터리에 쓰임" },
+          { n: 4, s: "Be", k: "베릴륨", h: "가볍고 단단한 금속" },
+          { n: 5, s: "B", k: "붕소", h: "유리·세제 원료" },
+          { n: 6, s: "C", k: "탄소", h: "연필심(흑연), 다이아몬드" },
+          { n: 7, s: "N", k: "질소", h: "공기의 약 78% 차지" },
+          { n: 8, s: "O", k: "산소", h: "호흡과 연소에 필수" },
+          { n: 9, s: "F", k: "플루오린", h: "치약 속 충치 예방 성분" },
+          { n: 10, s: "Ne", k: "네온", h: "붉은빛 네온사인 기체" }
+        ]
+      },
+      {
+        stage: 2,
+        title: "2단계: 생활 속 원소 (11~20번)",
+        elements: [
+          { n: 11, s: "Na", k: "나트륨", h: "소금(NaCl)의 성분" },
+          { n: 12, s: "Mg", k: "마그네슘", h: "가벼운 금속, 엽록소
