@@ -688,4 +688,447 @@
         title: "2단계: 생활 속 원소 (11~20번)",
         elements: [
           { n: 11, s: "Na", k: "나트륨", h: "소금(NaCl)의 성분" },
-          { n: 12, s: "Mg", k: "마그네슘", h: "가벼운 금속, 엽록소
+          { n: 12, s: "Mg", k: "마그네슘", h: "가벼운 금속, 엽록소 성분" },
+          { n: 13, s: "Al", k: "알루미늄", h: "음료수 캔, 쿠킹포일" },
+          { n: 14, s: "Si", k: "규소", h: "반도체, 모래(유리) 성분" },
+          { n: 15, s: "P", k: "인", h: "성냥머리, 뼈·치아 성분" },
+          { n: 16, s: "S", k: "황", h: "노란색 가루, 화산 기체" },
+          { n: 17, s: "Cl", k: "염소", h: "수영장 소독, 소금 성분" },
+          { n: 18, s: "Ar", k: "아르곤", h: "전구 충전용 비활성 기체" },
+          { n: 19, s: "K", k: "칼륨", h: "바나나에 많은 영양소" },
+          { n: 20, s: "Ca", k: "칼슘", h: "뼈, 달걀 껍데기 성분" }
+        ]
+      },
+      {
+        stage: 3,
+        title: "3단계: 자주 나오는 금속",
+        elements: [
+          { n: 26, s: "Fe", k: "철", h: "자석에 붙는 대표 금속" },
+          { n: 29, s: "Cu", k: "구리", h: "붉은빛 전선 재료" },
+          { n: 30, s: "Zn", k: "아연", h: "건전지, 도금에 사용" },
+          { n: 47, s: "Ag", k: "은", h: "전기 전도도가 가장 큼" },
+          { n: 79, s: "Au", k: "금", h: "변하지 않는 노란 귀금속" },
+          { n: 80, s: "Hg", k: "수은", h: "상온에서 액체인 금속" },
+          { n: 82, s: "Pb", k: "납", h: "무겁고 방사선 차단에 사용" },
+          { n: 50, s: "Sn", k: "주석", h: "통조림 캔 도금" },
+          { n: 28, s: "Ni", k: "니켈", h: "동전, 스테인리스 합금" },
+          { n: 24, s: "Cr", k: "크로뮴", h: "반짝이는 도금, 스테인리스" }
+        ]
+      },
+      {
+        stage: 4,
+        title: "4단계: 이온·분자 필수 원소",
+        elements: [
+          { n: 25, s: "Mn", k: "망가니즈", h: "건전지 전극 재료" },
+          { n: 27, s: "Co", k: "코발트", h: "자석, 파란색 안료" },
+          { n: 35, s: "Br", k: "브로민", h: "상온에서 적갈색 액체" },
+          { n: 53, s: "I", k: "아이오딘", h: "녹말 검출(청람색), 소독약" },
+          { n: 56, s: "Ba", k: "바륨", h: "초록색 불꽃 반응, X선 조영제" },
+          { n: 38, s: "Sr", k: "스트론튬", h: "붉은색 불꽃 반응" },
+          { n: 55, s: "Cs", k: "세슘", h: "원자시계에 쓰이는 알칼리 금속" },
+          { n: 37, s: "Rb", k: "루비듐", h: "반응성이 큰 알칼리 금속" },
+          { n: 78, s: "Pt", k: "백금", h: "촉매, 귀금속" },
+          { n: 74, s: "W", k: "텅스텐", h: "녹는점이 매우 높은 필라멘트" }
+        ]
+      },
+      {
+        stage: 5,
+        title: "5단계: 심화 도전 원소",
+        elements: [
+          { n: 22, s: "Ti", k: "타이타늄", h: "가볍고 강해 항공기·임플란트" },
+          { n: 23, s: "V", k: "바나듐", h: "강철 합금 강화" },
+          { n: 33, s: "As", k: "비소", h: "반도체 재료, 독성 준금속" },
+          { n: 34, s: "Se", k: "셀레늄", h: "필수 미량 원소, 복사기" },
+          { n: 36, s: "Kr", k: "크립톤", h: "특수 조명용 비활성 기체" },
+          { n: 54, s: "Xe", k: "제논", h: "자동차 전조등 비활성 기체" },
+          { n: 48, s: "Cd", k: "카드뮴", h: "충전지(Ni-Cd) 재료" },
+          { n: 51, s: "Sb", k: "안티모니", h: "난연제, 합금 재료" },
+          { n: 83, s: "Bi", k: "비스무트", h: "무지개빛 결정, 위장약 성분" },
+          { n: 92, s: "U", k: "우라늄", h: "원자력 발전 핵연료" }
+        ]
+      }
+    ];
+
+    // 1~108번 전체 원소 데이터 (번호, 기호, 한글명, row, col, category)
+    const ptData = [
+      [1,"H","수소",1,1,"cat-nonmetal"],[2,"He","헬륨",1,18,"cat-noble"],
+      [3,"Li","리튬",2,1,"cat-alkali"],[4,"Be","베릴륨",2,2,"cat-alkaline"],
+      [5,"B","붕소",2,13,"cat-metalloid"],[6,"C","탄소",2,14,"cat-nonmetal"],[7,"N","질소",2,15,"cat-nonmetal"],[8,"O","산소",2,16,"cat-nonmetal"],[9,"F","플루오린",2,17,"cat-halogen"],[10,"Ne","네온",2,18,"cat-noble"],
+      [11,"Na","나트륨",3,1,"cat-alkali"],[12,"Mg","마그네슘",3,2,"cat-alkaline"],
+      [13,"Al","알루미늄",3,13,"cat-post"],[14,"Si","규소",3,14,"cat-metalloid"],[15,"P","인",3,15,"cat-nonmetal"],[16,"S","황",3,16,"cat-nonmetal"],[17,"Cl","염소",3,17,"cat-halogen"],[18,"Ar","아르곤",3,18,"cat-noble"],
+      [19,"K","칼륨",4,1,"cat-alkali"],[20,"Ca","칼슘",4,2,"cat-alkaline"],[21,"Sc","스칸듐",4,3,"cat-transition"],[22,"Ti","타이타늄",4,4,"cat-transition"],[23,"V","바나듐",4,5,"cat-transition"],[24,"Cr","크로뮴",4,6,"cat-transition"],[25,"Mn","망가니즈",4,7,"cat-transition"],[26,"Fe","철",4,8,"cat-transition"],[27,"Co","코발트",4,9,"cat-transition"],[28,"Ni","니켈",4,10,"cat-transition"],[29,"Cu","구리",4,11,"cat-transition"],[30,"Zn","아연",4,12,"cat-transition"],[31,"Ga","갈륨",4,13,"cat-post"],[32,"Ge","저마늄",4,14,"cat-metalloid"],[33,"As","비소",4,15,"cat-metalloid"],[34,"Se","셀레늄",4,16,"cat-nonmetal"],[35,"Br","브로민",4,17,"cat-halogen"],[36,"Kr","크립톤",4,18,"cat-noble"],
+      [37,"Rb","루비듐",5,1,"cat-alkali"],[38,"Sr","스트론튬",5,2,"cat-alkaline"],[39,"Y","이트륨",5,3,"cat-transition"],[40,"Zr","지르코늄",5,4,"cat-transition"],[41,"Nb","나이오븀",5,5,"cat-transition"],[42,"Mo","몰리브데넘",5,6,"cat-transition"],[43,"Tc","테크네튬",5,7,"cat-transition"],[44,"Ru","루테늄",5,8,"cat-transition"],[45,"Rh","로듐",5,9,"cat-transition"],[46,"Pd","팔라듐",5,10,"cat-transition"],[47,"Ag","은",5,11,"cat-transition"],[48,"Cd","카드뮴",5,12,"cat-transition"],[49,"In","인듐",5,13,"cat-post"],[50,"Sn","주석",5,14,"cat-post"],[51,"Sb","안티모니",5,15,"cat-metalloid"],[52,"Te","텔루륨",5,16,"cat-metalloid"],[53,"I","아이오딘",5,17,"cat-halogen"],[54,"Xe","제논",5,18,"cat-noble"],
+      [55,"Cs","세슘",6,1,"cat-alkali"],[56,"Ba","바륨",6,2,"cat-alkaline"],[72,"Hf","하프늄",6,4,"cat-transition"],[73,"Ta","탄탈럼",6,5,"cat-transition"],[74,"W","텅스텐",6,6,"cat-transition"],[75,"Re","레늄",6,7,"cat-transition"],[76,"Os","오스뮴",6,8,"cat-transition"],[77,"Ir","이리듐",6,9,"cat-transition"],[78,"Pt","백금",6,10,"cat-transition"],[79,"Au","금",6,11,"cat-transition"],[80,"Hg","수은",6,12,"cat-transition"],[81,"Tl","탈륨",6,13,"cat-post"],[82,"Pb","납",6,14,"cat-post"],[83,"Bi","비스무트",6,15,"cat-post"],[84,"Po","폴로늄",6,16,"cat-post"],[85,"At","아스타틴",6,17,"cat-halogen"],[86,"Rn","라돈",6,18,"cat-noble"],
+      [87,"Fr","프랑슘",7,1,"cat-alkali"],[88,"Ra","라듐",7,2,"cat-alkaline"],[104,"Rf","러더포듐",7,4,"cat-transition"],[105,"Db","더브늄",7,5,"cat-transition"],[106,"Sg","시보귬",7,6,"cat-transition"],[107,"Bh","보륨",7,7,"cat-transition"],[108,"Hs","하슘",7,8,"cat-transition"]
+    ];
+    const fBlockData = [
+      [57,"La","란타넘",1,4,"cat-lanth"],[58,"Ce","세륨",1,5,"cat-lanth"],[59,"Pr","프라세오디뮴",1,6,"cat-lanth"],[60,"Nd","네오디뮴",1,7,"cat-lanth"],[61,"Pm","프로메튬",1,8,"cat-lanth"],[62,"Sm","사마륨",1,9,"cat-lanth"],[63,"Eu","유로퓸",1,10,"cat-lanth"],[64,"Gd","가돌리늄",1,11,"cat-lanth"],[65,"Tb","터븀",1,12,"cat-lanth"],[66,"Dy","디스프로슘",1,13,"cat-lanth"],[67,"Ho","홀뮴",1,14,"cat-lanth"],[68,"Er","어븀",1,15,"cat-lanth"],[69,"Tm","툴륨",1,16,"cat-lanth"],[70,"Yb","이터븀",1,17,"cat-lanth"],[71,"Lu","루테튬",1,18,"cat-lanth"],
+      [89,"Ac","악티늄",2,4,"cat-act"],[90,"Th","토륨",2,5,"cat-act"],[91,"Pa","프로탁티늄",2,6,"cat-act"],[92,"U","우라늄",2,7,"cat-act"],[93,"Np","넵투늄",2,8,"cat-act"],[94,"Pu","플루토늄",2,9,"cat-act"],[95,"Am","아메리슘",2,10,"cat-act"],[96,"Cm","퀴륨",2,11,"cat-act"],[97,"Bk","버클륨",2,12,"cat-act"],[98,"Cf","캘리포늄",2,13,"cat-act"],[99,"Es","아인슈타이늄",2,14,"cat-act"],[100,"Fm","페르뮴",2,15,"cat-act"],[101,"Md","멘델레븀",2,16,"cat-act"],[102,"No","노벨륨",2,17,"cat-act"],[103,"Lr","로렌슘",2,18,"cat-act"]
+    ];
+
+    // Game State
+    let state = {
+      playerMode: 1,
+      gameStyle: 'quiz',
+      startStage: 1,
+      currentStage: 1,
+      names: ['도전자1', '도전자2'],
+      scores: [0, 0],
+      turn: 0,
+      quizQueue: [],
+      quizIndex: 0,
+      quizLocked: false,
+      memFlipped: [],
+      memMatched: 0,
+      memFlips: 0,
+      memLocked: false
+    };
+
+    // Init Preview Tabs & Cards
+    function initPreview() {
+      const tabs = document.getElementById('preview-tabs');
+      const startTabs = document.getElementById('start-stage-tabs');
+      tabs.innerHTML = '';
+      startTabs.innerHTML = '';
+      stages.forEach((st, idx) => {
+        const b = document.createElement('button');
+        b.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+        b.textContent = `${st.stage}단계`;
+        b.onclick = () => {
+          document.querySelectorAll('#preview-tabs .tab-btn').forEach(el => el.classList.remove('active'));
+          b.classList.add('active');
+          renderPreview(idx);
+        };
+        tabs.appendChild(b);
+
+        const sb = document.createElement('button');
+        sb.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+        sb.textContent = `${st.stage}단계`;
+        sb.onclick = () => {
+          state.startStage = st.stage;
+          document.querySelectorAll('#start-stage-tabs .tab-btn').forEach(el => el.classList.remove('active'));
+          sb.classList.add('active');
+        };
+        startTabs.appendChild(sb);
+      });
+      renderPreview(0);
+    }
+
+    function renderPreview(idx) {
+      const grid = document.getElementById('preview-grid');
+      grid.innerHTML = stages[idx].elements.map(e => `
+        <div class="elem-card">
+          <div class="num">${e.n}번</div>
+          <div class="sym">${e.s}</div>
+          <div class="name">${e.k}</div>
+          <div class="hint">${e.h}</div>
+        </div>
+      `).join('');
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('section.panel').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goSetup() {
+      showScreen('screen-setup');
+    }
+
+    function setPlayerMode(m) {
+      state.playerMode = m;
+      document.getElementById('mode-1p').classList.toggle('selected', m === 1);
+      document.getElementById('mode-2p').classList.toggle('selected', m === 2);
+      document.getElementById('p2-name').classList.toggle('hidden', m === 1);
+    }
+
+    function setGameStyle(s) {
+      state.gameStyle = s;
+      document.getElementById('style-quiz').classList.toggle('selected', s === 'quiz');
+      document.getElementById('style-memory').classList.toggle('selected', s === 'memory');
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function startGame() {
+      const p1 = document.getElementById('p1-name').value.trim() || '도전자 1';
+      const p2 = document.getElementById('p2-name').value.trim() || '도전자 2';
+      state.names = [p1, p2];
+      state.scores = [0, 0];
+      state.turn = 0;
+      state.currentStage = state.startStage;
+      loadStage(state.currentStage);
+    }
+
+    function restartCurrentStage() {
+      loadStage(state.currentStage);
+    }
+
+    function loadStage(stageNum) {
+      state.currentStage = stageNum;
+      showScreen('screen-game');
+      const stObj = stages[stageNum - 1];
+      document.getElementById('hud-stage').textContent = stObj.title;
+      updateHud();
+
+      if (state.gameStyle === 'quiz') {
+        document.getElementById('area-quiz').classList.remove('hidden');
+        document.getElementById('area-memory').classList.add('hidden');
+        state.quizQueue = shuffle(stObj.elements);
+        state.quizIndex = 0;
+        renderQuizQuestion();
+      } else {
+        document.getElementById('area-quiz').classList.add('hidden');
+        document.getElementById('area-memory').classList.remove('hidden');
+        initMemoryGame(stObj.elements);
+      }
+    }
+
+    function updateHud() {
+      const box = document.getElementById('hud-scores');
+      if (state.playerMode === 1) {
+        box.innerHTML = `<span class="player-badge active-turn">${state.names[0]}: ${state.scores[0]}점</span>`;
+      } else {
+        box.innerHTML = `
+          <span class="player-badge ${state.turn === 0 ? 'active-turn' : ''}">${state.names[0]}: ${state.scores[0]}점</span>
+          <span class="player-badge ${state.turn === 1 ? 'active-turn' : ''}">${state.names[1]}: ${state.scores[1]}점</span>
+        `;
+      }
+    }
+
+    // Quiz Mode
+    function renderQuizQuestion() {
+      state.quizLocked = false;
+      const stObj = stages[state.currentStage - 1];
+      const q = state.quizQueue[state.quizIndex];
+      document.getElementById('hud-progress').textContent = `(${state.quizIndex + 1} / ${state.quizQueue.length})`;
+      document.getElementById('quiz-feedback').textContent = '';
+
+      const askSymbol = Math.random() < 0.5;
+      document.getElementById('quiz-label').textContent = askSymbol
+        ? '원소 이름을 보고 알맞은 원소기호를 고르세요'
+        : '원소기호를 보고 알맞은 원소 이름을 고르세요';
+      document.getElementById('quiz-main').textContent = askSymbol ? q.k : q.s;
+
+      const others = shuffle(stObj.elements.filter(e => e.s !== q.s)).slice(0, 3);
+      const opts = shuffle([q, ...others]);
+
+      const optWrap = document.getElementById('quiz-options');
+      optWrap.innerHTML = '';
+      opts.forEach(o => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = askSymbol ? o.s : o.k;
+        btn.onclick = () => checkQuizAnswer(btn, o.s === q.s, q);
+        optWrap.appendChild(btn);
+      });
+    }
+
+    function checkQuizAnswer(btn, isCorrect, q) {
+      if (state.quizLocked) return;
+      state.quizLocked = true;
+      const fb = document.getElementById('quiz-feedback');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        state.scores[state.turn] += 10;
+        fb.style.color = 'var(--success)';
+        fb.textContent = `⭕ 정답! (${q.k} = ${q.s}, ${q.h})`;
+      } else {
+        btn.classList.add('wrong');
+        fb.style.color = 'var(--danger)';
+        fb.textContent = `❌ 아쉬워요! 정답은 ${q.k}(${q.s}) - ${q.h}`;
+      }
+      updateHud();
+
+      setTimeout(() => {
+        if (state.playerMode === 2) state.turn = 1 - state.turn;
+        state.quizIndex++;
+        if (state.quizIndex >= state.quizQueue.length) {
+          finishStage();
+        } else {
+          updateHud();
+          renderQuizQuestion();
+        }
+      }, 1100);
+    }
+
+    // Memory Card Mode
+    function initMemoryGame(elements) {
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+      state.memFlipped = [];
+      state.memMatched = 0;
+      state.memFlips = 0;
+      state.memLocked = false;
+      document.getElementById('mem-flips').textContent = '0';
+      document.getElementById('mem-remain').textContent = elements.length;
+      document.getElementById('hud-progress').textContent = `(짝 맞추기)`;
+      document.getElementById('mem-feedback').textContent = '';
+
+      const cards = [];
+      elements.forEach(e => {
+        cards.push({ id: e.s, text: e.s });
+        cards.push({ id: e.s, text: e.k });
+      });
+
+      shuffle(cards).forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'mem-card';
+        div.dataset.id = c.id;
+        div.innerHTML = `
+          <div class="mem-inner">
+            <div class="mem-front">?</div>
+            <div class="mem-back">${c.text}</div>
+          </div>
+        `;
+        div.onclick = () => flipCard(div);
+        grid.appendChild(div);
+      });
+    }
+
+    function flipCard(card) {
+      if (state.memLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+      card.classList.add('flipped');
+      state.memFlipped.push(card);
+      state.memFlips++;
+      document.getElementById('mem-flips').textContent = state.memFlips;
+
+      if (state.memFlipped.length === 2) {
+        state.memLocked = true;
+        const [a, b] = state.memFlipped;
+        const fb = document.getElementById('mem-feedback');
+        if (a.dataset.id === b.dataset.id) {
+          a.classList.add('matched');
+          b.classList.add('matched');
+          state.memMatched++;
+          state.scores[state.turn] += 10;
+          document.getElementById('mem-remain').textContent = 10 - state.memMatched;
+          fb.style.color = 'var(--success)';
+          fb.textContent = `✨ 짝을 맞췄습니다! (+10점)`;
+          state.memFlipped = [];
+          state.memLocked = false;
+          updateHud();
+
+          if (state.memMatched === 10) {
+            setTimeout(() => finishStage(), 700);
+          }
+        } else {
+          fb.style.color = 'var(--danger)';
+          fb.textContent = '다른 짝이에요! 다시 시도해 보세요.';
+          setTimeout(() => {
+            a.classList.remove('flipped');
+            b.classList.remove('flipped');
+            state.memFlipped = [];
+            if (state.playerMode === 2) state.turn = 1 - state.turn;
+            state.memLocked = false;
+            updateHud();
+          }, 800);
+        }
+      }
+    }
+
+    function finishStage() {
+      if (state.currentStage === 3) {
+        showCertificate('basic');
+        return;
+      }
+      if (state.currentStage === 5) {
+        showCertificate('grand');
+        return;
+      }
+      showScreen('screen-stage-clear');
+      document.getElementById('clear-title').textContent = `🎉 ${state.currentStage}단계 클리어!`;
+      document.getElementById('clear-desc').textContent =
+        state.playerMode === 1
+          ? `${state.names[0]}님, 현재 점수 ${state.scores[0]}점으로 통과했습니다!`
+          : `${state.names[0]}: ${state.scores[0]}점 vs ${state.names[1]}: ${state.scores[1]}점`;
+    }
+
+    function nextStage() {
+      loadStage(state.currentStage + 1);
+    }
+
+    function startAdvanced() {
+      loadStage(4);
+    }
+
+    function showCertificate(type) {
+      showScreen('screen-cert');
+      const card = document.getElementById('cert-card');
+      const badge = document.getElementById('cert-badge');
+      const title = document.getElementById('cert-title');
+      const names = document.getElementById('cert-names');
+      const body = document.getElementById('cert-body');
+      const date = document.getElementById('cert-date');
+      const advBtn = document.getElementById('btn-go-advanced');
+
+      names.textContent = state.playerMode === 1
+        ? state.names[0]
+        : `${state.names[0]} · ${state.names[1]}`;
+
+      const scoreText = state.playerMode === 1
+        ? `최종 점수: <b>${state.scores[0]}점</b>`
+        : `${state.names[0]} <b>${state.scores[0]}점</b> / ${state.names[1]} <b>${state.scores[1]}점</b>`;
+
+      const today = new Date();
+      date.textContent = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일`;
+
+      if (type === 'basic') {
+        card.className = 'cert-wrap';
+        badge.textContent = '🏅';
+        title.textContent = '원소기호 기초 마스터 상장';
+        body.innerHTML = `위 학생은 2022 개정 교육과정 중학교 과학 <b>1~3단계 (필수 30개 원소)</b>를 훌륭하게 통과하였으므로 이 상장을 수여합니다.<br />${scoreText}`;
+        advBtn.classList.remove('hidden');
+      } else {
+        card.className = 'cert-wrap grand';
+        badge.textContent = '👑🎉';
+        title.textContent = '원소기호 그랜드 마스터 상장';
+        body.innerHTML = `위 학생은 2022 개정 교육과정 중학교 과학 <b>1~5단계 (전체 50개 원소)</b>를 모두 정복하여 뛰어난 과학 탐구 역량을 보여주었으므로 이 상장을 수여합니다.<br />${scoreText}`;
+        advBtn.classList.add('hidden');
+      }
+    }
+
+    // 108 Periodic Table Modal
+    function openPeriodicModal() {
+      document.getElementById('periodic-modal').classList.remove('hidden');
+      const main = document.getElementById('pt-grid-main');
+      const fgrid = document.getElementById('pt-grid-f');
+      if (main.children.length === 0) {
+        ptData.forEach(item => {
+          const [n, s, k, r, c, cat] = item;
+          const div = document.createElement('div');
+          div.className = `pt-cell ${cat}`;
+          div.style.gridRow = r;
+          div.style.gridColumn = c;
+          div.innerHTML = `<div class="p-num">${n}</div><div class="p-sym">${s}</div><div class="p-name">${k}</div>`;
+          div.onclick = () => {
+            document.getElementById('pt-selected-info').textContent = `원자번호 ${n}번 | 원소기호: ${s} | 원소 이름: ${k}`;
+          };
+          main.appendChild(div);
+        });
+        fBlockData.forEach(item => {
+          const [n, s, k, r, c, cat] = item;
+          const div = document.createElement('div');
+          div.className = `pt-cell ${cat}`;
+          div.style.gridRow = r;
+          div.style.gridColumn = c;
+          div.innerHTML = `<div class="p-num">${n}</div><div class="p-sym">${s}</div><div class="p-name">${k}</div>`;
+          div.onclick = () => {
+            document.getElementById('pt-selected-info').textContent = `원자번호 ${n}번 | 원소기호: ${s} | 원소 이름: ${k}`;
+          };
+          fgrid.appendChild(div);
+        });
+      }
+    }
+
+    function closePeriodicModal() {
+      document.getElementById('periodic-modal').classList.add('hidden');
+    }
+
+    initPreview();
+  </script>
+</body>
+</html>
